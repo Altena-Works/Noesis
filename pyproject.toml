@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noesis-arch"
+version = "1.0.0"
+description = "Noesis v1: Attention-Free, Tokenizer-Free Byte-Level Architecture with Strict O(1) Memory"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4.0",
+    "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+triton = ["triton>=3.0.0"]
+train = ["datasets", "transformers", "huggingface_hub", "numpy"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["noesis*", "noesis_ops*"]

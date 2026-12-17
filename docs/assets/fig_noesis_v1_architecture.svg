@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" width="1440" height="820">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E58343"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A7FD4"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#636363"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font-family: 'Segoe UI Light', 'Segoe UI', Arial, sans-serif; font-size: 26px; font-weight: 300; fill: #1A1A1A; }
+      .legend { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 400; fill: #4A4A4A; }
+      .sec-num { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #1A1A1A; }
+      .sec-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #1A1A1A; letter-spacing: 0.4px; }
+      .sec-tag { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #636363; }
+      .box-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #1A1A1A; }
+      .box-title-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; font-weight: 600; fill: #1A1A1A; }
+      .box-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #555555; }
+      .box-sub-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.2px; font-weight: 400; fill: #555555; }
+      .shape-lbl { font-family: 'Consolas', 'Segoe UI', monospace; font-size: 9.5px; font-weight: 400; fill: #636363; }
+      .lbl-muted { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 500; fill: #636363; }
+      .op-plus { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #1A1A1A; }
+      .panel { fill: #FAFAFA; stroke: #DCDCDC; stroke-width: 1; }
+      .subpanel { fill: #FFFFFF; stroke: #CCCCCC; stroke-width: 1; stroke-dasharray: 4 3; }
+      .node-neutral { fill: #F5F5F5; stroke: #CCCCCC; stroke-width: 1; }
+      .node-white { fill: #FFFFFF; stroke: #CCCCCC; stroke-width: 1; }
+      .node-dim { fill: #FAFAFA; stroke: #DCDCDC; stroke-width: 1; stroke-dasharray: 3 2; }
+      .node-x { fill: #EEF6F2; stroke: #4C9675; stroke-width: 1.2; }
+      .node-y { fill: #FDF1E8; stroke: #E58343; stroke-width: 1.2; }
+      .node-z { fill: #F1EEF9; stroke: #7E6BC4; stroke-width: 1.2; }
+      .node-w { fill: #EDF3FB; stroke: #4A7FD4; stroke-width: 1.2; }
+      .wire { fill: none; stroke: #1A1A1A; stroke-width: 1.3; }
+      .wire-orange { fill: none; stroke: #E58343; stroke-width: 1.4; }
+      .wire-blue-dash { fill: none; stroke: #4A7FD4; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .wire-dash { fill: none; stroke: #636363; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .wire-skip { fill: none; stroke: #636363; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <!-- Pure White Background -->
+  <rect x="0" y="0" width="1440" height="820" rx="0" class="bg"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="40" y="44" class="title">Noesis v1 Architecture</text>
+
+  <!-- 1-Line 4D Axis Legend -->
+  <rect x="732" y="32" width="10" height="10" rx="0" class="node-x"/>
+  <text x="748" y="41" class="legend">1D · Axis X (Streaming)</text>
+
+  <rect x="890" y="32" width="10" height="10" rx="0" class="node-y"/>
+  <text x="906" y="41" class="legend">2D · Axis Y (Hierarchy)</text>
+
+  <rect x="1044" y="32" width="10" height="10" rx="0" class="node-z"/>
+  <text x="1060" y="41" class="legend">3D · Axis Z (Isometric Scan)</text>
+
+  <rect x="1226" y="32" width="10" height="10" rx="0" class="node-w"/>
+  <text x="1242" y="41" class="legend">4D · Axis W (O(1) Memory)</text>
+
+  <line x1="40" y1="60" x2="1400" y2="60" stroke="#1A1A1A" stroke-width="1"/>
+
+  <!-- ==================== 01: MACRO PIPELINE (STRICT LEFT-TO-RIGHT HOURGLASS + CAUSAL CHORD) ==================== -->
+  <rect x="40" y="76" width="1360" height="354" rx="0" class="panel"/>
+  <text x="56" y="98" class="sec-num">01</text>
+  <text x="80" y="98" class="sec-title">MACRO PIPELINE</text>
+  <text x="1384" y="98" text-anchor="end" class="sec-tag">HOURGLASS FLOW (T → T/4 → T) · ZERO-LAG CHORD · ATTENTION-FREE · 0 B KV CACHE</text>
+  <line x1="56" y1="108" x2="1384" y2="108" stroke="#DCDCDC" stroke-width="1"/>
+
+  <!-- Input + Tied Embedding -->
+  <rect x="56" y="206" width="98" height="92" rx="0" class="node-neutral"/>
+  <text x="105" y="236" text-anchor="middle" class="box-title">UTF-8 Bytes</text>
+  <text x="105" y="255" text-anchor="middle" class="box-sub">Octonion S⁷ (256)</text>
+  <text x="105" y="278" text-anchor="middle" class="shape-lbl">[B, T, d]</text>
+
+  <!-- Fine Encoder (1L, Full Resolution T) -->
+  <rect x="178" y="164" width="176" height="176" rx="0" class="subpanel"/>
+  <text x="188" y="180" class="sec-tag">FINE ENCODER · 1L</text>
+
+  <rect x="190" y="192" width="152" height="54" rx="0" class="node-w"/>
+  <text x="266" y="215" text-anchor="middle" class="box-title">Dual-Read DeltaRule</text>
+  <text x="266" y="232" text-anchor="middle" class="box-sub">2-Hop In-State · O(1)</text>
+
+  <rect x="190" y="270" width="152" height="54" rx="0" class="node-neutral"/>
+  <text x="266" y="293" text-anchor="middle" class="box-title">Fine SwiGLU FFN</text>
+  <text x="266" y="310" text-anchor="middle" class="box-sub">Local Feature Mixing</text>
+
+  <path d="M 266 246 L 266 270" class="wire" marker-end="url(#arr)"/>
+  <text x="266" y="356" text-anchor="middle" class="shape-lbl">Res T · [B, T, d]</text>
+
+  <!-- C=4 Compress -->
+  <rect x="392" y="196" width="102" height="68" rx="0" class="node-y"/>
+  <text x="443" y="225" text-anchor="middle" class="box-title">C=4 Compress</text>
+  <text x="443" y="243" text-anchor="middle" class="box-sub">4× Downsample</text>
+
+  <!-- Train-Only Aux Head (Above Coarse Core) -->
+  <rect x="556" y="118" width="184" height="40" rx="0" class="node-neutral" stroke-dasharray="4 2"/>
+  <text x="648" y="135" text-anchor="middle" class="box-title-sm">Train-Only: MTP-4 &amp; Latent Delta</text>
+  <text x="648" y="149" text-anchor="middle" class="box-sub-sm">Coarse Aux · 0 Inference Cost</text>
+
+  <!-- Coarse Core (9L, Compressed Resolution T/4 — Visually Compact) -->
+  <rect x="520" y="176" width="256" height="128" rx="0" class="subpanel"/>
+  <text x="530" y="192" class="sec-tag">COARSE CORE · 9L (T/4)</text>
+
+  <rect x="532" y="202" width="232" height="40" rx="0" class="node-w"/>
+  <text x="648" y="219" text-anchor="middle" class="box-title">Dual-Read DeltaRule ×7</text>
+  <text x="648" y="234" text-anchor="middle" class="box-sub">Ho-Kalman + H_64 · Coarse-MoE</text>
+
+  <rect x="532" y="252" width="232" height="40" rx="0" class="node-z"/>
+  <text x="648" y="269" text-anchor="middle" class="box-title">Double-Householder SO(8) ×2</text>
+  <text x="648" y="284" text-anchor="middle" class="box-sub">Non-Abelian Scan · + Coarse-MoE</text>
+
+  <path d="M 648 176 L 648 158" class="wire-dash" marker-end="url(#arr-muted)"/>
+  <text x="648" y="318" text-anchor="middle" class="shape-lbl">Res T/4 · [B, T/4, d]</text>
+
+  <!-- Causal Shift + Split -->
+  <rect x="802" y="196" width="112" height="68" rx="0" class="node-y"/>
+  <text x="858" y="225" text-anchor="middle" class="box-title">Causal Shift + Split</text>
+  <text x="858" y="243" text-anchor="middle" class="box-sub">4× Upsample u_(m-1)</text>
+
+  <!-- Middle Lane: Zero-Lag Causal Chord -->
+  <rect x="540" y="334" width="216" height="42" rx="0" class="node-y"/>
+  <text x="648" y="352" text-anchor="middle" class="box-title-sm">Zero-Lag Causal Chord</text>
+  <text x="648" y="367" text-anchor="middle" class="box-sub-sm">Intra-Chunk Prefix Sum (p_(m,j))</text>
+
+  <!-- Fine-Conditional FiLM Bridge -->
+  <rect x="940" y="210" width="84" height="84" rx="0" class="node-y"/>
+  <text x="982" y="239" text-anchor="middle" class="box-title">Fine-Cond.</text>
+  <text x="982" y="255" text-anchor="middle" class="box-title">FiLM</text>
+  <text x="982" y="274" text-anchor="middle" class="box-sub-sm">Coarse+Chord</text>
+  <text x="982" y="286" text-anchor="middle" class="box-sub-sm">+ h_enc</text>
+
+  <!-- Fine Decoder (3L, Full Resolution T) -->
+  <rect x="1048" y="138" width="186" height="228" rx="0" class="subpanel"/>
+  <text x="1058" y="154" class="sec-tag">FINE DECODER · 3L</text>
+
+  <rect x="1060" y="166" width="162" height="50" rx="0" class="node-w"/>
+  <text x="1141" y="187" text-anchor="middle" class="box-title">Dual-Read DeltaRule ×1</text>
+  <text x="1141" y="204" text-anchor="middle" class="box-sub">Zero-Lag 2-Hop Recall</text>
+
+  <rect x="1060" y="232" width="162" height="50" rx="0" class="node-z"/>
+  <text x="1141" y="253" text-anchor="middle" class="box-title">Double-Householder ×1</text>
+  <text x="1141" y="270" text-anchor="middle" class="box-sub">SO(8) Isometric Track</text>
+
+  <rect x="1060" y="298" width="162" height="50" rx="0" class="node-x"/>
+  <text x="1141" y="319" text-anchor="middle" class="box-title">GatedDiagSSM ×1</text>
+  <text x="1141" y="336" text-anchor="middle" class="box-sub">Lexical Readout</text>
+
+  <path d="M 1141 216 L 1141 232" class="wire" marker-end="url(#arr)"/>
+  <path d="M 1141 282 L 1141 298" class="wire" marker-end="url(#arr)"/>
+  <text x="1141" y="382" text-anchor="middle" class="shape-lbl">Res T · [B, T, d]</text>
+
+  <!-- RMSNorm + Byte LM Head -->
+  <rect x="1258" y="206" width="126" height="92" rx="0" class="node-neutral"/>
+  <text x="1321" y="233" text-anchor="middle" class="box-sub">RMSNorm</text>
+  <line x1="1274" y1="242" x2="1368" y2="242" stroke="#CCCCCC" stroke-width="1"/>
+  <text x="1321" y="262" text-anchor="middle" class="box-title">Byte LM Head</text>
+  <text x="1321" y="281" text-anchor="middle" class="shape-lbl">[B, T, 256]</text>
+
+  <!-- Optional Detachable Slot-Scoped MLI -->
+  <rect x="1246" y="346" width="150" height="52" rx="0" class="node-w" stroke-dasharray="4 2"/>
+  <text x="1321" y="368" text-anchor="middle" class="box-title-sm">Tier-3 Latent MLI</text>
+  <text x="1321" y="384" text-anchor="middle" class="box-sub-sm">End-to-End · B_s=32 O(1)</text>
+  <path d="M 1321 346 L 1321 298" class="wire-blue-dash" marker-end="url(#arr-blue)"/>
+
+  <!-- Main Spine & 3 Zero-Crossing Inter-Belt Lanes -->
+  <path d="M 154 252 L 178 252" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Split hub after Fine Encoder (x=372) -->
+  <path d="M 354 252 L 372 252" class="wire"/>
+  <rect x="369" y="249" width="6" height="6" rx="0" fill="#1A1A1A"/>
+
+  <!-- Lane 1 (Top): Compress -> Coarse Core -> Shift+Split -> FiLM top-left -->
+  <path d="M 372 252 L 372 230 L 392 230" class="wire-orange" marker-end="url(#arr-orange)"/>
+  <path d="M 494 230 L 520 230" class="wire-orange" marker-end="url(#arr-orange)"/>
+  <path d="M 776 230 L 802 230" class="wire-orange" marker-end="url(#arr-orange)"/>
+  <path d="M 914 230 L 940 230" class="wire-orange" marker-end="url(#arr-orange)"/>
+
+  <!-- Lane 2 (Middle): Zero-Lag Causal Chord -> FiLM bottom-left -->
+  <path d="M 372 252 L 372 355 L 540 355" class="wire-orange" marker-end="url(#arr-orange)"/>
+  <path d="M 756 355 L 964 355 L 964 294" class="wire-orange" marker-end="url(#arr-orange)"/>
+
+  <!-- Lane 3 (Bottom): Fine Residual Highway h_enc -> FiLM bottom-right -->
+  <path d="M 372 355 L 372 406 L 998 406 L 998 294" class="wire" marker-end="url(#arr)"/>
+  <text x="684" y="398" text-anchor="middle" class="lbl-muted">Fine Residual Highway · h_enc [B, T, d]</text>
+
+  <!-- FiLM -> Fine Decoder -> Byte LM Head -->
+  <path d="M 1024 252 L 1048 252" class="wire" marker-end="url(#arr)"/>
+  <path d="M 1234 252 L 1258 252" class="wire" marker-end="url(#arr)"/>
+
+  <!-- ==================== 02: MICRO BLOCK ANATOMY (3-COLUMN ACADEMIC INSETS) ==================== -->
+
+  <!-- ========== 02a: FINE RESIDUAL BLOCK ========== -->
+  <rect x="40" y="450" width="400" height="346" rx="0" class="panel"/>
+  <text x="56" y="472" class="sec-num">02a</text>
+  <text x="86" y="472" class="sec-title">FINE RESIDUAL BLOCK</text>
+  <text x="424" y="472" text-anchor="end" class="sec-tag">×1 ENC · ×3 DEC</text>
+  <line x1="56" y1="482" x2="424" y2="482" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="200" y="776" text-anchor="middle" class="shape-lbl">Input h [B, T, d]</text>
+  <path d="M 200 762 L 200 734" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Lower Residual Tap -->
+  <rect x="197" y="745" width="6" height="6" rx="0" fill="#636363"/>
+  <path d="M 200 748 L 368 748 L 368 634 L 214 634" class="wire-skip" marker-end="url(#arr-muted)"/>
+  <text x="378" y="694" class="sec-tag" transform="rotate(-90 378 694)" text-anchor="middle">Residual</text>
+
+  <rect x="108" y="704" width="184" height="30" rx="0" class="node-neutral"/>
+  <text x="200" y="723" text-anchor="middle" class="box-title-sm">RMSNorm</text>
+  <path d="M 200 704 L 200 688" class="wire" marker-end="url(#arr)"/>
+
+  <rect x="82" y="652" width="236" height="36" rx="0" class="node-w"/>
+  <text x="200" y="669" text-anchor="middle" class="box-title-sm">O(1) Token Mixer</text>
+  <text x="200" y="682" text-anchor="middle" class="box-sub-sm">Dual-Read Delta / SO(8) / SSM</text>
+  <path d="M 200 652 L 200 644" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Plus 1 -->
+  <rect x="186" y="622" width="28" height="22" rx="0" class="node-white"/>
+  <text x="200" y="638" text-anchor="middle" class="op-plus">+</text>
+  <path d="M 200 622 L 200 604" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Upper Residual Tap -->
+  <rect x="197" y="612" width="6" height="6" rx="0" fill="#636363"/>
+  <path d="M 200 615 L 368 615 L 368 528 L 214 528" class="wire-skip" marker-end="url(#arr-muted)"/>
+
+  <rect x="108" y="576" width="184" height="28" rx="0" class="node-neutral"/>
+  <text x="200" y="594" text-anchor="middle" class="box-title-sm">RMSNorm</text>
+  <path d="M 200 576 L 200 568" class="wire" marker-end="url(#arr)"/>
+
+  <rect x="82" y="544" width="236" height="24" rx="0" class="node-neutral"/>
+  <text x="200" y="560" text-anchor="middle" class="box-title-sm">Fine SwiGLU FFN</text>
+  <path d="M 200 544 L 200 539" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Plus 2 -->
+  <rect x="186" y="517" width="28" height="22" rx="0" class="node-white"/>
+  <text x="200" y="533" text-anchor="middle" class="op-plus">+</text>
+  <path d="M 200 517 L 200 503" class="wire" marker-end="url(#arr)"/>
+  <text x="200" y="498" text-anchor="middle" class="shape-lbl">Output h' [B, T, d]</text>
+
+  <!-- ========== 02b: COARSE AUX-FREE MoE BLOCK ========== -->
+  <rect x="462" y="450" width="468" height="346" rx="0" class="panel"/>
+  <text x="478" y="472" class="sec-num">02b</text>
+  <text x="508" y="472" class="sec-title">COARSE AUX-FREE MoE BLOCK</text>
+  <text x="914" y="472" text-anchor="end" class="sec-tag">×9 AT T/4</text>
+  <line x1="478" y1="482" x2="914" y2="482" stroke="#DCDCDC" stroke-width="1"/>
+
+  <text x="676" y="776" text-anchor="middle" class="shape-lbl">Input u [B, T/4, d]</text>
+  <path d="M 676 762 L 676 734" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Lower Residual Tap -->
+  <rect x="673" y="745" width="6" height="6" rx="0" fill="#636363"/>
+  <path d="M 676 748 L 892 748 L 892 674 L 690 674" class="wire-skip" marker-end="url(#arr-muted)"/>
+
+  <rect x="558" y="698" width="236" height="36" rx="0" class="node-w"/>
+  <text x="676" y="715" text-anchor="middle" class="box-title-sm">RMSNorm → Coarse Mixer</text>
+  <text x="676" y="728" text-anchor="middle" class="box-sub-sm">Dual-Read Delta (7L) / SO(8) (2L)</text>
+  <path d="M 676 698 L 676 685" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Plus 1 -->
+  <rect x="662" y="663" width="28" height="22" rx="0" class="node-white"/>
+  <text x="676" y="679" text-anchor="middle" class="op-plus">+</text>
+  <path d="M 676 663 L 676 650" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Upper Residual Tap -->
+  <rect x="673" y="655" width="6" height="6" rx="0" fill="#636363"/>
+  <path d="M 676 658 L 892 658 L 892 528 L 690 528" class="wire-skip" marker-end="url(#arr-muted)"/>
+  <text x="902" y="592" class="sec-tag" transform="rotate(-90 902 592)" text-anchor="middle">Residual</text>
+
+  <!-- RMSNorm before MoE -->
+  <rect x="598" y="626" width="156" height="24" rx="0" class="node-neutral"/>
+  <text x="676" y="642" text-anchor="middle" class="box-title-sm">RMSNorm</text>
+
+  <!-- Branch Left: Shared Expert -->
+  <path d="M 624 626 L 624 616 L 542 616 L 542 598" class="wire-orange" marker-end="url(#arr-orange)"/>
+  <rect x="484" y="554" width="116" height="44" rx="0" class="node-y"/>
+  <text x="542" y="573" text-anchor="middle" class="box-title-sm">Shared Expert</text>
+  <text x="542" y="588" text-anchor="middle" class="box-sub-sm">Always Active (×1)</text>
+  <path d="M 542 554 L 542 528 L 662 528" class="wire-orange" marker-end="url(#arr-orange)"/>
+
+  <!-- Branch Right: Aux-Free Router + Routed Experts -->
+  <path d="M 728 626 L 728 616 L 748 616 L 748 610" class="wire-orange" marker-end="url(#arr-orange)"/>
+  <rect x="640" y="588" width="216" height="22" rx="0" class="node-y"/>
+  <text x="748" y="603" text-anchor="middle" class="box-title-sm">Aux-Free Router (Bias-Balanced Top-2/E)</text>
+
+  <!-- 4 Representative Routed Expert Boxes (2 Active + Ellipsis/Dim) -->
+  <rect x="640" y="552" width="48" height="26" rx="0" class="node-y"/>
+  <text x="664" y="569" text-anchor="middle" class="box-title-sm">E1</text>
+
+  <rect x="696" y="552" width="48" height="26" rx="0" class="node-y"/>
+  <text x="720" y="569" text-anchor="middle" class="box-title-sm">E2</text>
+
+  <rect x="752" y="552" width="48" height="26" rx="0" class="node-dim"/>
+  <text x="776" y="569" text-anchor="middle" class="box-sub">···</text>
+
+  <rect x="808" y="552" width="48" height="26" rx="0" class="node-dim"/>
+  <text x="832" y="569" text-anchor="middle" class="box-sub">E_N</text>
+
+  <!-- Router -> Experts -->
+  <path d="M 664 588 L 664 578" class="wire-orange"/>
+  <path d="M 720 588 L 720 578" class="wire-orange"/>
+  <path d="M 776 588 L 776 578" class="wire-dash"/>
+  <path d="M 832 588 L 832 578" class="wire-dash"/>
+
+  <!-- Active Experts -> Clean Bus -> Plus 2 Bottom -->
+  <path d="M 664 552 L 664 545 L 720 545 L 720 552" class="wire-orange"/>
+  <path d="M 676 545 L 676 539" class="wire-orange" marker-end="url(#arr-orange)"/>
+
+  <!-- Plus 2 -->
+  <rect x="662" y="517" width="28" height="22" rx="0" class="node-white"/>
+  <text x="676" y="533" text-anchor="middle" class="op-plus">+</text>
+  <path d="M 676 517 L 676 503" class="wire" marker-end="url(#arr)"/>
+  <text x="676" y="498" text-anchor="middle" class="shape-lbl">Output u' [B, T/4, d]</text>
+
+  <!-- ========== 02c: O(1) SEQUENCE MIXERS (0 KV) ========== -->
+  <rect x="952" y="450" width="448" height="346" rx="0" class="panel"/>
+  <text x="968" y="472" class="sec-num">02c</text>
+  <text x="998" y="472" class="sec-title">O(1) SEQUENCE MIXERS</text>
+  <text x="1384" y="472" text-anchor="end" class="sec-tag">ATTENTION-FREE · 0 ROPE</text>
+  <line x1="968" y1="482" x2="1384" y2="482" stroke="#DCDCDC" stroke-width="1"/>
+
+  <!-- Row 1: Axis X GatedDiagSSM -->
+  <rect x="968" y="498" width="416" height="86" rx="0" class="node-white"/>
+  <rect x="968" y="498" width="6" height="86" rx="0" fill="#4C9675"/>
+  <text x="984" y="517" class="box-title-sm">Axis X · GatedDiagSSM</text>
+  <text x="1374" y="517" text-anchor="end" class="sec-tag">Local Continuity</text>
+
+  <rect x="984" y="530" width="96" height="38" rx="0" class="node-x"/>
+  <text x="1032" y="547" text-anchor="middle" class="box-title-sm">k=4 Conv</text>
+  <text x="1032" y="560" text-anchor="middle" class="box-sub-sm">Causal Depthwise</text>
+
+  <rect x="1104" y="530" width="136" height="38" rx="0" class="node-x"/>
+  <text x="1172" y="547" text-anchor="middle" class="box-title-sm">Diag Decay Scan</text>
+  <text x="1172" y="560" text-anchor="middle" class="box-sub-sm">s_t = a_t·s_(t-1) + b_t</text>
+
+  <rect x="1264" y="530" width="106" height="38" rx="0" class="node-neutral"/>
+  <text x="1317" y="547" text-anchor="middle" class="box-title-sm">SiLU Gate</text>
+  <text x="1317" y="560" text-anchor="middle" class="box-sub-sm">Out Proj.</text>
+
+  <path d="M 1080 549 L 1104 549" class="wire" marker-end="url(#arr)"/>
+  <path d="M 1240 549 L 1264 549" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Row 2: Axis Z Double-Householder SO(8) -->
+  <rect x="968" y="598" width="416" height="86" rx="0" class="node-white"/>
+  <rect x="968" y="598" width="6" height="86" rx="0" fill="#7E6BC4"/>
+  <text x="984" y="617" class="box-title-sm">Axis Z · Double-Householder SO(8)</text>
+  <text x="1374" y="617" text-anchor="end" class="sec-tag">Non-Abelian Track</text>
+
+  <rect x="984" y="630" width="96" height="38" rx="0" class="node-z"/>
+  <text x="1032" y="647" text-anchor="middle" class="box-title-sm">Reflectors</text>
+  <text x="1032" y="660" text-anchor="middle" class="box-sub-sm">R = H(u₂)H(u₁)</text>
+
+  <rect x="1104" y="630" width="136" height="38" rx="0" class="node-z"/>
+  <text x="1172" y="647" text-anchor="middle" class="box-title-sm">Isometric Scan</text>
+  <text x="1172" y="660" text-anchor="middle" class="box-sub-sm">SO(8) · det = +1</text>
+
+  <rect x="1264" y="630" width="106" height="38" rx="0" class="node-neutral"/>
+  <text x="1317" y="647" text-anchor="middle" class="box-title-sm">Even-GELU</text>
+  <text x="1317" y="660" text-anchor="middle" class="box-sub-sm">Sign-Invariant</text>
+
+  <path d="M 1080 649 L 1104 649" class="wire" marker-end="url(#arr)"/>
+  <path d="M 1240 649 L 1264 649" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Row 3: Axis W Dual-Read DeltaRule -->
+  <rect x="968" y="698" width="416" height="86" rx="0" class="node-white"/>
+  <rect x="968" y="698" width="6" height="86" rx="0" fill="#4A7FD4"/>
+  <text x="984" y="717" class="box-title-sm">Axis W · Dual-Read DeltaRule</text>
+  <text x="1374" y="717" text-anchor="end" class="sec-tag">2-Hop Associative</text>
+
+  <rect x="984" y="730" width="96" height="38" rx="0" class="node-w"/>
+  <text x="1032" y="747" text-anchor="middle" class="box-title-sm">q, k, v + Conv</text>
+  <text x="1032" y="760" text-anchor="middle" class="box-sub-sm">L2-Norm · β∈(0,2)</text>
+
+  <rect x="1104" y="730" width="136" height="38" rx="0" class="node-w"/>
+  <text x="1172" y="747" text-anchor="middle" class="box-title-sm">Chunkwise WY</text>
+  <text x="1172" y="760" text-anchor="middle" class="box-sub-sm">Ho-Kalman · H_64 State</text>
+
+  <rect x="1264" y="730" width="106" height="38" rx="0" class="node-neutral"/>
+  <text x="1317" y="747" text-anchor="middle" class="box-title-sm">2-Hop Read</text>
+  <text x="1317" y="760" text-anchor="middle" class="box-sub-sm">S q₁ → S q₂</text>
+
+  <path d="M 1080 749 L 1104 749" class="wire" marker-end="url(#arr)"/>
+  <path d="M 1240 749 L 1264 749" class="wire" marker-end="url(#arr)"/>
+</svg>

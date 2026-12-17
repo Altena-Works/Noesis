@@ -1,0 +1,179 @@
+{
+  "models": {
+    "Cerebras-256M": {
+      "arc_easy": {
+        "acc": 29.0,
+        "n": 200
+      },
+      "arc_challenge": {
+        "acc": 22.5,
+        "n": 200
+      },
+      "hellaswag": {
+        "acc": 33.0,
+        "n": 200
+      },
+      "piqa": {
+        "acc": 65.5,
+        "n": 200
+      },
+      "winogrande": {
+        "acc": 49.5,
+        "n": 200
+      },
+      "boolq": {
+        "acc": 63.0,
+        "n": 200
+      },
+      "mmlu_stem": {
+        "acc": 22.0,
+        "n": 200
+      },
+      "terminal_cli": {
+        "acc": 60.0,
+        "n": 200
+      },
+      "macro_avg_8": 43.1
+    },
+    "GPT-2-124M": {
+      "arc_easy": {
+        "acc": 29.0,
+        "n": 200
+      },
+      "arc_challenge": {
+        "acc": 22.0,
+        "n": 200
+      },
+      "hellaswag": {
+        "acc": 30.5,
+        "n": 200
+      },
+      "piqa": {
+        "acc": 62.5,
+        "n": 200
+      },
+      "winogrande": {
+        "acc": 49.5,
+        "n": 200
+      },
+      "boolq": {
+        "acc": 63.5,
+        "n": 200
+      },
+      "mmlu_stem": {
+        "acc": 29.0,
+        "n": 200
+      },
+      "terminal_cli": {
+        "acc": 51.0,
+        "n": 200
+      },
+      "macro_avg_8": 42.1
+    },
+    "Mamba-130M": {
+      "arc_easy": {
+        "acc": 34.0,
+        "n": 200
+      },
+      "arc_challenge": {
+        "acc": 21.0,
+        "n": 200
+      },
+      "hellaswag": {
+        "acc": 35.5,
+        "n": 200
+      },
+      "piqa": {
+        "acc": 65.0,
+        "n": 200
+      },
+      "winogrande": {
+        "acc": 47.0,
+        "n": 200
+      },
+      "boolq": {
+        "acc": 63.5,
+        "n": 200
+      },
+      "mmlu_stem": {
+        "acc": 30.0,
+        "n": 200
+      },
+      "terminal_cli": {
+        "acc": 66.0,
+        "n": 200
+      },
+      "macro_avg_8": 45.2
+    },
+    "SmolLM2-135M": {
+      "arc_easy": {
+        "acc": 42.0,
+        "n": 200
+      },
+      "arc_challenge": {
+        "acc": 27.0,
+        "n": 200
+      },
+      "hellaswag": {
+        "acc": 39.5,
+        "n": 200
+      },
+      "piqa": {
+        "acc": 70.0,
+        "n": 200
+      },
+      "winogrande": {
+        "acc": 51.5,
+        "n": 200
+      },
+      "boolq": {
+        "acc": 48.5,
+        "n": 200
+      },
+      "mmlu_stem": {
+        "acc": 29.0,
+        "n": 200
+      },
+      "terminal_cli": {
+        "acc": 67.0,
+        "n": 200
+      },
+      "macro_avg_8": 46.8
+    },
+    "kasumi-1-137M (2.0B)": {
+      "arc_easy": {
+        "acc": 36.5,
+        "n": 200
+      },
+      "arc_challenge": {
+        "acc": 17.5,
+        "n": 200
+      },
+      "hellaswag": {
+        "acc": 35.0,
+        "n": 200
+      },
+      "piqa": {
+        "acc": 50.5,
+        "n": 200
+      },
+      "winogrande": {
+        "acc": 55.0,
+        "n": 200
+      },
+      "boolq": {
+        "acc": 64.0,
+        "n": 200
+      },
+      "mmlu_stem": {
+        "acc": 23.5,
+        "n": 200
+      },
+      "terminal_cli": {
+        "acc": 58.0,
+        "n": 200
+      },
+      "macro_avg_8": 42.5
+    }
+  }
+}
